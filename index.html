@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>XenoWorld | Правила сервера Minecraft</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a0c12;
+            font-family: 'Inter', sans-serif;
+            color: #eef2ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(45, 25, 70, 0.3), rgba(0, 0, 0, 0.95));
+            pointer-events: none;
+            z-index: -2;
+        }
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -1;
+        }
+        .container { max-width: 1280px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+        .hero { text-align: center; margin-bottom: 3rem; border-bottom: 1px solid rgba(100, 80, 160, 0.4); padding-bottom: 2rem; }
+        .badge {
+            display: inline-block;
+            background: #2d2a4e;
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid #5f4b8b;
+            color: #cdc2ff;
+            margin-bottom: 1rem;
+        }
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f0eaff, #b794f4);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .ip {
+            font-family: monospace;
+            background: #1a1d2b;
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 1.2rem;
+            border: 1px solid #4d3c72;
+            margin-top: 0.8rem;
+            color: #cbbffb;
+        }
+        .ip i { margin-right: 8px; color: #a27be0; }
+        .sub { color: #9aa3bf; max-width: 650px; margin: 1rem auto 0; }
+        .section {
+            background: rgba(15, 17, 26, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            border: 1px solid rgba(90, 70, 130, 0.4);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        .section-header {
+            background: rgba(25, 28, 40, 0.9);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #2e2a46;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .section-header i { font-size: 1.7rem; color: #a885f0; }
+        .section-header h2 { font-size: 1.7rem; font-weight: 700; }
+        .section-content { padding: 1.5rem 2rem 2rem; }
+        .rule-list { display: flex; flex-direction: column; gap: 0.9rem; }
+        .rule-item {
+            border-left: 3px solid #6d4fc7;
+            padding-left: 1rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 0 12px 12px 0;
+        }
+        .rule-title { font-weight: 700; font-size: 1.05rem; color: #cdd9ff; margin-bottom: 0.2rem; }
+        .rule-title .num { color: #ad8eff; font-weight: 800; margin-right: 8px; }
+        .rule-desc { font-size: 0.9rem; color: #b9c3e6; }
+        .punish {
+            display: inline-block;
+            background: #2f1e41;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            margin-left: 8px;
+            font-weight: 500;
+            color: #e5cfff;
+        }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+        .mod-badge {
+            background: #1e1a32;
+            border-radius: 1rem;
+            padding: 0.6rem 1rem;
+            font-size: 0.85rem;
+            font-family: monospace;
+            border: 1px solid #413763;
+        }
+        hr { border-color: #2f2b4b; margin: 0.8rem 0; }
+        footer { text-align: center; margin-top: 4rem; font-size: 0.8rem; color: #6f7893; border-top: 1px solid #21233a; padding-top: 2rem; }
+        @media (max-width: 680px) {
+            .container { padding: 1rem; }
+            h1 { font-size: 2.2rem; }
+            .section-header h2 { font-size: 1.3rem; }
+            .section-content { padding: 1rem; }
+        }
+        .warning {
+            background: rgba(220, 60, 60, 0.1);
+            border-left: 4px solid #ff6e6e;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+        }
+        a { color: #b897ff; text-decoration: none; }
+        .code-block { background: #0b0d14; padding: 0.5rem 0.8rem; border-radius: 12px; font-family: monospace; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="noise"></div>
+<div class="container">
+    <div class="hero">
+        <div class="badge"><i class="fas fa-gavel"></i> Свод законов XenoWorld</div>
+        <h1>⚡ XenoWorld ⚡</h1>
+        <div class="ip"><i class="fas fa-server"></i> mc.xenoworld.ru</div>
+        <div class="sub"><i class="fas fa-shield-alt"></i> Гриферское выживание | Регистрируясь, вы принимаете правила проекта XenoWorld</div>
+    </div>
+
+    <!-- 1.0 Общее положение (заменено CobraGrief → XenoWorld) -->
+    <div class="section">
+        <div class="section-header">
+            <i class="fas fa-scroll"></i>
+            <h2>1.0 Общие положения</h2>
+        </div>
+        <div class="section-content">
+            <div class="rule-list">
+                <div class="rule-item"><div class="rule-title"><span class="num">1.1</span> Данный свод правил составлен представителем проекта XenoWorld и действителен ТОЛЬКО в рамках режимов “Гриферское выживание” проекта XenoWorld.</div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">1.2</span> Проект XenoWorld — комплекс серверов, расположенных по адресу <strong>mc.xenoworld.ru</strong>. Все остальные домены таковыми не являются.</div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">1.3</span> Регистрируясь на нашем проекте, вы автоматически принимаете данные правила, а также правила других режимов.</div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">1.4</span> Незнание правил не освобождает нарушителя от ответственности, а также может усугубить наказание.</div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">1.5</span> Правила могут быть изменены без явного оповещения основной аудитории проекта. При значительных изменениях — объявление на форуме.</div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">1.6</span> Главная администрация вправе выдавать наказания вне рамок данных правил.</div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">1.7</span> Решения и действия главной администрации не обсуждаются и не поддаются разжалованию.</div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">1.8</span> Администрация сервера не выдаёт игровые ресурсы/компенсации за их потерю в результате кика сервера, лагов/багов, а также действия игроков, использующие запрещённое ПО (читы).</div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">1.9</span> За любой вид чата будут наказываться сообщения: любой вид пиара, признание в читах, оскорбление родителей, попытка передачи аккаунта или взлома, оскорбления администрации, ютуберов.</div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">1.9.1</span> Продажа, покупка ресурсов, аккаунтов за реальную валюту запрещена (FunPay и др.). <span class="punish">Снятие всех привилегий, бан навсегда.</span> Старшие модераторы вправе проверить FunPay.</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3.0 Приобретение платных услуг -->
+    <div class="section">
+        <div class="section-header">
+            <i class="fas fa-gem"></i>
+            <h2>3.0 Приобретение платных возможностей</h2>
+        </div>
+        <div class="section-content">
+            <div class="rule-list">
+                <div class="rule-item"><div class="rule-title"><span class="num">3.1</span> Игра на проекте не подразумевает платы за использование ресурсов XenoWorld.</div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">3.2</span> Игрок вправе добровольно оплатить определённую сумму проекту за внутриигровую услугу в одностороннем порядке.</div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">3.3</span> При ошибке платежа либо отсутствии услуги после оплаты — обращаться в техподдержку.</div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">3.4</span> Денежные средства за платные услуги не возвращаются.</div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">3.5</span> Покупка платных групп не даёт привилегии на игнорирование/нарушение данных правил.</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4.0 Внутриигровое общение (полностью адаптировано) -->
+    <div class="section">
+        <div class="section-header">
+            <i class="fas fa-comment-dots"></i>
+            <h2>4.0 Внутриигровое общение</h2>
+        </div>
+        <div class="section-content">
+            <div class="grid-2">
+                <div class="rule-item"><div class="rule-title"><span class="num">4.2</span> Флуд (>2 одинаковых сообщений подряд) → <span class="punish">мут 4ч</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.2.1</span> Сговор с твинками для флуда → <span class="punish">мут 4ч каждому</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.3</span> Бессмысленные символы (>10 символов) → <span class="punish">мут 4ч</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.3.1</span> Капс >50% в предложении → <span class="punish">мут 4ч</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.4</span> Флуд опросами → <span class="punish">мут 4ч</span>; при >5 ответивших — удвоение</div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.5</span> Мат/завуалированный мат → <span class="punish">мут 2-4ч</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.6</span> Оскорбления/унижения/угрозы (в т.ч. расовые) → <span class="punish">мут 4ч</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.7</span> Аморальное поведение / темы 18+ → <span class="punish">мут 2-3ч</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.8</span> Внеигровой обман (Alt+F4, /рги) → <span class="punish">мут 6ч</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.9</span> Публичная критика проекта → <span class="punish">мут 1-5д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.10</span> Оскорбление родителей → <span class="punish">мут 5-15д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.11</span> Политика/агитация → <span class="punish">бан 3-7д или мут 2д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.12</span> Выдача себя за администрацию → <span class="punish">бан 3д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.13</span> Угрозы баном/киком → <span class="punish">бан 12ч</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.14</span> Реклама в ЛС / обход чата → <span class="punish">бан 60д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.15</span> Оскорбление модерации/администрации → <span class="punish">бан 5-15д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.16</span> Оскорбление ютуберов проекта → <span class="punish">бан 1-5д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.17</span> Пропаганда нацизма/наркотиков/оружия → <span class="punish">бан 3д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.18</span> Пропаганда терроризма → <span class="punish">бан 7д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.19</span> Продажа за реальные деньги / бартер → <span class="punish">бан 4д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.20</span> Реклама соцсетей/групп → <span class="punish">бан 3д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.21</span> Вредоносные ссылки → <span class="punish">бан 14д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.22</span> Доксинг, угрозы личными данными → <span class="punish">бан 30д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.23</span> Шутки/рофлы в сторону администрации → <span class="punish">бан 2д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.24</span> Шутки в сторону ютуберов → <span class="punish">бан 1д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.25</span> Провокация на нарушение → <span class="punish">бан 12ч-4д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.26</span> Неуважение к администрации → <span class="punish">мут 12ч</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.27</span> Угроза администрации снятием → <span class="punish">мут 4ч</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.28</span> Неадекватное общение с ютуберами → <span class="punish">мут 6ч</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.29</span> Упоминание реальной валюты → <span class="punish">мут 2д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">4.30</span> Помеха работе персонала → <span class="punish">бан 6ч</span></div></div>
+            </div>
+            <div class="warning"><i class="fas fa-info-circle"></i> Любое нарушение в локальном чате подлежит наказанию. Жалобы на Высшую Администрацию не рассматриваются.</div>
+        </div>
+    </div>
+
+    <!-- 5.0 Игровой процесс и читы (заменено название проекта) -->
+    <div class="section">
+        <div class="section-header">
+            <i class="fas fa-skull-crossbones"></i>
+            <h2>5.0 Игровой процесс и запрещённое ПО</h2>
+        </div>
+        <div class="section-content">
+            <div class="rule-list">
+                <div class="rule-item"><div class="rule-title"><span class="num">5.1</span> Лаг-машины, заливы, багоюз → <span class="punish">снос + бан 25д, за лаг-машины перманент</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">5.2</span> Читерское ПО, преимущество → <span class="punish">бан 50д или IP бан + снос дома</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">5.2.1</span> Совместная игра с читером → <span class="punish">бан 50д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">5.2.2</span> Признание на проверке → <span class="punish">бан 50д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">5.2.3</span> Автокопатели/лесорубы → <span class="punish">бан 2д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">5.2.4</span> Обход блокировки через новый аккаунт → <span class="punish">IP бан</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">5.2.5</span> Запрещенные моды/плагины → <span class="punish">бан 14д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">5.2.6</span> Неадекватное поведение на проверке → <span class="punish">бан 50д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">5.2.7</span> Читы, удалённые менее 14 дней назад → <span class="punish">бан 50д</span></div></div>
+            </div>
+            <div class="section-header" style="margin-top: 1rem; background: #191c2e;"><i class="fas fa-ban"></i><h3 style="font-size: 1.2rem;">Список запрещённых модификаций (выдержка)</h3></div>
+            <div class="grid-2">
+                <div class="mod-badge">ElytraSwap — 5д</div><div class="mod-badge">ArmorHotSwap — 5д</div>
+                <div class="mod-badge">AFK-Fish — 5д</div><div class="mod-badge">InvMove — 7д</div>
+                <div class="mod-badge">GoProne — 15д</div><div class="mod-badge">StepUp — 30д</div>
+                <div class="mod-badge">Spawner Location — 50д</div><div class="mod-badge">X-ray / DiamondSim — 50д</div>
+                <div class="mod-badge">Entity/Player X-Ray — 50д</div><div class="mod-badge">FreeCam — 50д</div>
+                <div class="mod-badge">AutoTotem — 50д</div><div class="mod-badge">MiddleClick Pearl — 50д</div>
+            </div>
+            <div class="rule-item"><div class="rule-title"><span class="num">5.2.7.1</span> Признание в читах в любом чате → <span class="punish">бан 10д</span></div></div>
+            <hr>
+            <div class="rule-item"><div class="rule-title"><span class="num">5.4</span> Макросы/кликеры (кроме фармилок) → <span class="punish">бан 3д</span></div></div>
+            <div class="rule-item"><div class="rule-title"><span class="num">5.5</span> Хранение запрещённого ПО = использование → <span class="punish">бан 50д</span></div></div>
+            <div class="rule-item"><div class="rule-title"><span class="num">5.6</span> Флуд командами → <span class="punish">кик → бан 12ч</span></div></div>
+            <div class="rule-item"><div class="rule-title"><span class="num">5.7</span> Некорректный текст на табличках/книгах → <span class="punish">бан 5-30д</span></div></div>
+            <div class="rule-item"><div class="rule-title"><span class="num">5.8</span> Ложные жалобы / жалоба на себя → <span class="punish">бан 3д</span></div></div>
+            <div class="rule-item"><div class="rule-title"><span class="num">5.9</span> Реклама/продажа читов, дискорд-каналов с продажей → <span class="punish">перманентная блокировка</span></div></div>
+        </div>
+    </div>
+
+    <!-- 6.0 Правила для донатеров -->
+    <div class="section">
+        <div class="section-header">
+            <i class="fas fa-crown"></i>
+            <h2>6.0 Правила для донатеров</h2>
+        </div>
+        <div class="section-content">
+            <div class="rule-list">
+                <div class="rule-item"><div class="rule-title"><span class="num">6.1</span> Использование прав во вред проекту → <span class="punish">снятие привилегий, блокировка</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">6.2</span> Угроза игрокам без причины → <span class="punish">бан 12ч</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">6.3</span> Некорректная выдача наказания без доказательств → <span class="punish">бан 14д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">6.4</span> Донатер обязан предоставить доказательства бана на форуме в течение часа.</div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">6.5</span> Использование /bc не по назначению → <span class="punish">бан 1-4д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">6.6</span> Проверять наказания можно только на своём аккаунте с причиной “Тест/Проверка” → иначе <span class="punish">бан 14д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">6.7</span> Флуд выдачей наказаний 3+ раз → <span class="punish">бан 14д (п.6.3)</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">6.8</span> Модератор/Хелпер не имеет права скамить ресурсы; гриферить разрешено. За скам → варн/снятие.</div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">6.9</span> Шутки про дюп → <span class="punish">мут 1д</span>. Настоящий дюп → сообщить создателю, вознаграждение 2500+ руб.</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7.0 Дополнительные правила -->
+    <div class="section">
+        <div class="section-header">
+            <i class="fas fa-shield-halbed"></i>
+            <h2>7.0 Особые правила / Персонал</h2>
+        </div>
+        <div class="section-content">
+            <div class="rule-list">
+                <div class="rule-item"><div class="rule-title"><span class="num">7.0</span> Хелпер/Модер — запрещено оскорблять игроков (в т.ч. “езз, поплачь”) → варн.</div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">7.1</span> Запрещено строить закрытый варп без выхода перлом → <span class="punish">удаление варпа, при злоупотреблении бан 3д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">7.2</span> Оскорбление администрации в /nick → <span class="punish">мут 1д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">7.3</span> Упоминание родни → <span class="punish">мут 1д</span></div></div>
+                <div class="rule-item"><div class="rule-title"><span class="num">7.4</span> Оскорбление родни → <span class="punish">мут 2д</span></div></div>
+            </div>
+            <div class="warning"><i class="fas fa-gavel"></i> <strong>Важно:</strong> Администрация не выдаёт компенсации за потерю ресурсов из-за лагов/багов/читеров. Незнание правил не освобождает от ответственности.</div>
+        </div>
+    </div>
+    <footer>
+        <i class="fas fa-dragon"></i> XenoWorld — режим “Гриферское выживание”<br>
+        © 2025 Команда XenoWorld | Актуальная версия правил на форуме проекта
+    </footer>
+</div>
+</body>
+</html>
